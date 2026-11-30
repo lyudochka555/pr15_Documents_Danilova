@@ -1,0 +1,91 @@
+﻿<Page x:Class="Documents_Данилова.Pages.Add"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Добавить документ"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="#7F7F7F">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Source="/Image/icon-black.png" Width="40" Height="40" Margin="20,0,15,0" VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="1" Text="Добавить документ" 
+                           Foreground="White" FontSize="20" FontWeight="Bold" 
+                           VerticalAlignment="Center"/>
+
+                <Button Grid.Column="2" Content="Вернуться" Width="100" Height="30" 
+                        Margin="0,0,20,0" VerticalAlignment="Center" 
+                        Background="White" BorderBrush="#A0A0A0" Click="Back"/>
+            </Grid>
+        </Border>
+
+        <!-- Основной контент -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая колонка: Картинка и кнопка Выбрать -->
+            <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,30,0,0">
+                <!-- ТУТ ТЕПЕРЬ ЕСТЬ КАРТИНКА -->
+                <Image x:Name="src" Width="120" Height="150" Margin="0,0,0,20" HorizontalAlignment="Center" 
+                       Source="/Image/icon-black.png" Stretch="Uniform"/>
+                <Button Content="Выбрать" Width="100" Height="30" HorizontalAlignment="Center" 
+                        Background="#E0E0E0" BorderBrush="#A0A0A0" Click="SelectImage"/>
+            </StackPanel>
+
+            <!-- Правая колонка: Поля ввода -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="10,10,0,0">
+
+                <TextBlock Text="Укажите наименование:" Margin="0,0,0,5"/>
+                <TextBox x:Name="tb_name" Height="25" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Укажите ответственного:" Margin="0,0,0,5"/>
+                <TextBox x:Name="tb_user" Height="25" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Укажите код документа:" Margin="0,0,0,5"/>
+                <TextBox x:Name="tb_id" Height="25" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Укажите дату поступления:" Margin="0,0,0,5"/>
+                <TextBox x:Name="tb_date" Height="25" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Укажите статус:" Margin="0,0,0,5"/>
+                <!-- Выпадающий список со статусами -->
+                <ComboBox x:Name="tb_status" Height="25" Margin="0,0,0,15">
+                    <ComboBoxItem Content="Входящий"/>
+                    <ComboBoxItem Content="Исходящий"/>
+                </ComboBox>
+
+                <!-- Направление и кнопка Сохранить в одной строке -->
+                <TextBlock Text="Направление:" Margin="0,0,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="tb_vector" Height="25" Grid.Column="0" Margin="0,0,10,0"/>
+                    <Button x:Name="bthAdd" Content="Сохранить" Width="120" Height="25" 
+                            Grid.Column="1" Background="White" BorderBrush="#A0A0A0" Click="AddDocument"/>
+                </Grid>
+
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
