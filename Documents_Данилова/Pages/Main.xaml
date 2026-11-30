@@ -1,0 +1,61 @@
+﻿<Page x:Class="Documents_Данилова.Pages.Main"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Учёт входящих и исходящих документов"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#7F7F7F">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Source="/Image/icon-black.png" Width="40" Height="40" Margin="20,0,15,0" VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="1" Text="Учёт входящих и исходящих документов" 
+                           Foreground="White" FontSize="20" FontWeight="Bold" 
+                           VerticalAlignment="Center"/>
+
+                <Button Grid.Column="2" Content="Выйти" Width="100" Height="30" 
+                        Margin="0,0,20,0" VerticalAlignment="Center" 
+                        Background="White" BorderBrush="#A0A0A0" Click="Exit"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Margin="15,15,15,10" BorderThickness="1" CornerRadius="5">
+            <Border.BorderBrush>
+                <DrawingBrush>
+                    <DrawingBrush.Drawing>
+                        <GeometryDrawing>
+                            <GeometryDrawing.Pen>
+                                <Pen Brush="#808080" Thickness="1" DashStyle="{x:Static DashStyles.Dash}"/>
+                            </GeometryDrawing.Pen>
+                        </GeometryDrawing>
+                    </DrawingBrush.Drawing>
+                </DrawingBrush>
+            </Border.BorderBrush>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="parent" Margin="5"/>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="15,0,15,10">
+            <Button Content="Добавить" HorizontalAlignment="Left" Width="100" Height="30" 
+                    Background="White" BorderBrush="#A0A0A0" Click="AddDocuments"/>
+        </Grid>
+    </Grid>
+</Page>
