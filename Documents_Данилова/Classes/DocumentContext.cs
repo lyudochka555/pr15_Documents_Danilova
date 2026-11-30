@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using Documents_Данилова.Model;
 using Documents_Данилова.Interfaces;
 using System.Data.OleDb;
-using System.Collections.Generic;
 
 namespace Documents_Данилова.Classes
 {
@@ -15,24 +14,27 @@ namespace Documents_Данилова.Classes
         public List<DocumentContext> AllDocuments()
         {
             List<DocumentContext> allDocuments = new List<DocumentContext>();
+
             OleDbConnection connection = Common.DBConnect.Connection();
-            while (dataDocuments.Read(){
+            OleDbDataReader dataDocuments = Common.DBConnect.Query("SELECT * FROM [Документы]", connection);
+            while (dataDocuments.Read()) {
                 DocumentContext newDocument = new DocumentContext();
                 newDocument.id = dataDocuments.GetInt32(0);
                 newDocument.src = dataDocuments.GetString(1);
-                newDocument.name dataDocuments. GetString(2);
+                newDocument.name = dataDocuments.GetString(2);
                 newDocument.user = dataDocuments.GetString(3);
                 newDocument.id_document = dataDocuments.GetString(4);
                 newDocument.date = dataDocuments.GetDateTime(5);
                 newDocument.status = dataDocuments.GetInt32(6);
                 newDocument.vector = dataDocuments.GetString(7);
-                allDocuments.Add(newDocument);
 
+                allDocuments.Add(newDocument);
             }
             Common.DBConnect.CloseConnection(connection);
-            return allDocuments;
 
+            return allDocuments;
         }
+
         public void Save(bool Update = false)
         {
             if (Update)
@@ -40,20 +42,18 @@ namespace Documents_Данилова.Classes
                 OleDbConnection connection = Common.DBConnect.Connection();
                 Common.DBConnect.Query("UPDATE [Документы] " +
                     "SET " +
-                    $"[Изображение] = '{this.src}'," +
-                    $" [Наименование] = '{this. name}'," +
-                    $"[Ответственный] = '{this.user}'," +
-                    $"[Код документа] = '{this.id_document}'," +
-                    $" [Дата поступления] = '{this.date.ToString("dd.MM.yyyy")}'," +
-                    $"[Статус] = '{this.status}' ," +
-                    $" [Направление] = '{this.vector} ' , " +
-                    $"WHERE [Код] = {this. id}", connection);
+                    $"[Изображение] = '{this.src}', " +
+                    $"[Наименование] = '{this.name}', " +
+                    $"[Ответственный] = '{this.user}', " +
+                    $"[Код документа] = '{this.id_document}', " +
+                    $"[Дата поступления] = '{this.date.ToString("dd.MM.yyyy")}', " +
+                    $"[Статус] = {this.status}, " +
+                    $"[Направление] = '{this.vector}' " +
+                    $"WHERE [Код] = {this.id}", connection);
 
                 Common.DBConnect.CloseConnection(connection);
-
             }
-            else
-            {
+            else {
                 OleDbConnection connection = Common.DBConnect.Connection();
                 Common.DBConnect.Query("INSERT INTO " +
                     "[Документы]" +
@@ -65,21 +65,24 @@ namespace Documents_Данилова.Classes
                     "[Статус], " +
                     "[Направление]) " +
                     "VALUES (" +
-                        $"'{this.src}'," +
-                        $"'{this.name}'," +
-                        $"'{this.user}'," +
-                        $"'{this.id_document}'," +
-                        $"'{this.status}, " +
-                        $"'{this.vector} ')", connection);
-                Common.DBConnect.CloseConnection(connection);
+                        $"'{this.src}', " +
+                        $"'{this.name}', " +
+                        $"'{this.user}', " +
+                        $"'{this.id_document}', " +
+                        $"'{this.date.ToString("dd.MM.yyyy")}', " +
+                        $"{this.status}, " +
+                        $"'{this.vector}')", connection);
 
+
+                Common.DBConnect.CloseConnection(connection);
             }
         }
+
         public void Delete()
         {
-            OleDbConnection connection = Common.DBConnection.Connection();
-            Common.DBConnection.Query($"DELETE FROM [Документы] WHERE [Код] ={this.id}", connection);
-            Common.DBConnection.CloseConnection(connection);
+            OleDbConnection connection = Common.DBConnect.Connection();
+            Common.DBConnect.Query($"DELETE FROM [Документы] WHERE [Код] = {this.id}", connection);
+            Common.DBConnect.CloseConnection(connection);
         }
     }
 }
